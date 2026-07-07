@@ -30,7 +30,7 @@ export class OrderService {
         throw new Error(`Product ${item.productId} not found`)
       }
 
-      if (product[0].stock < item.quantity) {
+      if (product[0] && product[0].stock < item.quantity) {
         throw new Error(`Insufficient stock for ${product[0].name}. Available: ${product[0].stock}, Requested: ${item.quantity}`)
       }
     }
@@ -49,6 +49,10 @@ export class OrderService {
         .from(products)
         .where(eq(products.id, item.productId))
         .limit(1)
+
+      if (!product.length || !product[0]) {
+        throw new Error(`Product ${item.productId} not found`)
+      }
 
       const price = parseFloat(product[0].price)
       total += price * item.quantity
@@ -71,6 +75,10 @@ export class OrderService {
           status: 'pending',
         })
         .returning()
+
+      if (!newOrder.length || !newOrder[0]) {
+        throw new Error('Failed to create order')
+      }
 
       const orderId = newOrder[0].id
 
@@ -95,8 +103,12 @@ export class OrderService {
           .where(eq(products.id, item.productId))
       }
 
-      return newOrder[0]
+      return newOrder[0]!
     })
+
+    if (!order) {
+      throw new Error('Failed to create order')
+    }
 
     return {
       orderId: order.id,

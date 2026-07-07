@@ -45,7 +45,7 @@ echo "Migration records synced.\n";
 $hasUsers = $pdo->query("SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'users')")->fetchColumn();
 if (!$hasUsers) {
     $pdo->exec("CREATE TABLE users (
-        id UUID PRIMARY KEY,
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         name VARCHAR(255) NOT NULL,
         email VARCHAR(255) NOT NULL UNIQUE,
         password VARCHAR(255) NOT NULL,
