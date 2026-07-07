@@ -21,7 +21,7 @@ Full-stack e-commerce shopping cart built with a modern monorepo architecture.
 ### Prerequisites
 
 - Docker & Docker Compose
-- Node.js 20+ (for local dev)
+- Node.js 22+ (for local dev)
 - pnpm 9+
 
 ### With Docker (recommended)
