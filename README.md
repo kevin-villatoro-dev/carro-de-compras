@@ -30,25 +30,44 @@
 
 ### 🛍️ Tienda Web
 
-<div align="center">
-
-![Desktop Preview](docs/screenshots/home-desktop.png)
-
-</div>
+<table>
+  <tr>
+    <td align="center" width="100%">
+      <img src="docs/screenshots/home-desktop.png" width="100%">
+      <br>
+      <em>Desktop — Home</em>
+    </td>
+  </tr>
+</table>
 
 ### 🔧 Panel de Administración
 
-<div align="center">
-
-![Login](docs/screenshots/admin-login.png)
-
-![Dashboard](docs/screenshots/admin-dashboard.png)
-
-![Productos](docs/screenshots/admin-products.png)
-
-![Órdenes](docs/screenshots/admin-orders.png)
-
-</div>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-login.png" width="100%">
+      <br>
+      <em>Login</em>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-dashboard.png" width="100%">
+      <br>
+      <em>Dashboard</em>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-products.png" width="100%">
+      <br>
+      <em>Productos</em>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/admin-orders.png" width="100%">
+      <br>
+      <em>Órdenes</em>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -60,18 +79,15 @@
 - **Node.js** 22+ (para desarrollo local)
 - **pnpm** 9+
 
-### Con Docker (recomendado)
+### Guía Rápida
 
 ```bash
-# Clonar e iniciar todos los servicios
-git clone https://github.com/tu-usuario/shopping-cart.git
-cd shopping-cart
+# Git
+git clone https://github.com/kevin-villatoro-dev/carro-de-compras.git ./
+
+# Ejecutar Docker
 docker compose up -d
-```
 
-### Desarrollo Local
-
-```bash
 # Instalar dependencias
 pnpm install
 
@@ -205,41 +221,6 @@ brands          categories        products          orders           order_items
 
 ---
 
-## 🎨 Sistema de Diseño
-
-| Elemento | Valor |
-|----------|-------|
-| **Tipografía** | Space Grotesk (display) + DM Sans (cuerpo) |
-| **Acento** | Ember `#E85D04` |
-| **Paleta** | Ink `#111111` · Parchment `#FAFAF8` · Paper `#FFFFFF` |
-| **Movimiento** | Respeta `prefers-reduced-motion` |
-
----
-
-## 🐳 Docker
-
-```bash
-# Iniciar todos los servicios
-docker compose up -d
-
-# Ver logs
-docker compose logs -f
-
-# Detener servicios
-docker compose down
-
-# Fresh start (eliminar volúmenes)
-docker compose down -v
-
-# Reconstruir
-docker compose build --no-cache && docker compose up -d
-
-# Acceder a PostgreSQL
-docker compose exec db psql -U postgres -d shopping_cart
-```
-
----
-
 ## ⚙️ Variables de Entorno
 
 ### API (`apps/api`)
@@ -262,43 +243,6 @@ docker compose exec db psql -U postgres -d shopping_cart
 | `DB_DATABASE` | `shopping_cart` | Nombre DB |
 | `DB_USERNAME` | `postgres` | Usuario DB |
 | `DB_PASSWORD` | `postgres` | Contraseña DB |
-
----
-
-## 📋 Comandos
-
-```bash
-# Instalar dependencias
-pnpm install
-
-# Desarrollo
-pnpm dev
-
-# Compilar todo
-pnpm build
-
-# Compilar una app específica
-pnpm turbo build --filter=web
-pnpm turbo build --filter=api
-
-# Migraciones de BD
-pnpm --filter api drizzle-kit generate
-pnpm --filter api drizzle-kit migrate
-
-# Lint y typecheck
-pnpm lint
-pnpm typecheck
-```
-
----
-
-## 🤝 Contribuir
-
-1. Fork el proyecto
-2. Crea una branch (`git checkout -b feature/nueva-funcionalidad`)
-3. Haz commit (`git commit -m 'Agregar nueva funcionalidad'`)
-4. Push a la branch (`git push origin feature/nueva-funcionalidad`)
-5. Abre un Pull Request
 
 ---
 
