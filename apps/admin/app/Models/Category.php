@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Category extends Model
 {
@@ -21,6 +22,15 @@ class Category extends Model
 
     protected $keyType = 'string';
     public $incrementing = false;
+
+    protected static function booted(): void
+    {
+        static::creating(function (Category $category) {
+            if (empty($category->id)) {
+                $category->id = Str::uuid()->toString();
+            }
+        });
+    }
 
     public function products(): HasMany
     {

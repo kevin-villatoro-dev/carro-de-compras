@@ -37,22 +37,22 @@ Use these skills automatically when the task matches. Do not wait for instructio
 pnpm install
 
 # Dev (runs all apps)
-turbo dev
+pnpm dev
 
 # Build everything
-turbo build
+pnpm build
 
 # Build one app
-turbo build --filter=web
-turbo build --filter=api
+pnpm turbo build --filter=web
+pnpm turbo build --filter=api
 
 # Database migrations
 pnpm --filter api drizzle-kit generate
 pnpm --filter api drizzle-kit migrate
 
 # Lint / typecheck (when configured)
-turbo lint
-turbo typecheck
+pnpm lint
+pnpm typecheck
 ```
 
 ## Docker

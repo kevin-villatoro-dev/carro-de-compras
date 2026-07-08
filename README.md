@@ -1,37 +1,72 @@
-# ShopCart
+<div align="center">
 
-Carrito de compras de comercio electrónico full-stack construido con una arquitectura moderna de monorepo.
+# 🛒 ShopCart
 
-## Stack Tecnológico
+### Carrito de compras full-stack con arquitectura moderna de monorepo
 
-| Capa | Tecnología | Notas |
-|------|-----------|-------|
-| Frontend | Vite 6 + React 19 + TypeScript 5.7 | Modo estricto, alias de rutas `@/` |
-| Estado | Zustand (cliente) + TanStack Query (servidor) | Carrito persistido en localStorage |
-| Estilos | Tailwind CSS v4 | Configuración CSS-first via `@theme` |
-| API Backend | Fastify 5 + TypeScript | Validación integrada de esquemas |
-| Panel Admin | Laravel 11 + Blade | CRUD para todas las entidades |
-| ORM | Drizzle (API) + Eloquent (Admin) | Base de datos PostgreSQL compartida |
-| Base de datos | PostgreSQL 16 | Relacional, maneja variantes/precios |
-| Validación | Zod (API) + Reglas Laravel (Admin) | Esquemas compartidos cuando sea posible |
-| Monorepo | Turborepo v2 + pnpm | Usa la clave `tasks` (no `pipeline`) |
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-## Inicio Rápido
+[![Fastify](https://img.shields.io/badge/Fastify-5-000000?style=for-the-badge&logo=fastify&logoColor=white)](https://www.fastify.io)
+[![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-0.45-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team)
+
+[![Zustand](https://img.shields.io/badge/Zustand-5-443E38?style=for-the-badge&logo=zustand&logoColor=white)](https://zustand-demo.pmnd.rs)
+[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4F5E?style=for-the-badge&logo=tanstackquery&logoColor=white)](https://tanstack.com/query)
+[![Turborepo](https://img.shields.io/badge/Turborepo-v2-FF1E56?style=for-the-badge&logo=turborepo&logoColor=white)](https://turbo.build/repo)
+
+<br>
+
+**[Documentación](docs/DOCUMENTACION-PROYECTO.md)** · **[API](http://localhost:3000)** · **[Admin](http://localhost:8000)**
+
+</div>
+
+---
+
+## 📸 Preview
+
+### 🛍️ Tienda Web
+
+<div align="center">
+
+![Desktop Preview](docs/screenshots/home-desktop.png)
+
+</div>
+
+### 🔧 Panel de Administración
+
+<div align="center">
+
+![Login](docs/screenshots/admin-login.png)
+
+![Dashboard](docs/screenshots/admin-dashboard.png)
+
+![Productos](docs/screenshots/admin-products.png)
+
+![Órdenes](docs/screenshots/admin-orders.png)
+
+</div>
+
+---
+
+## 🚀 Inicio Rápido
 
 ### Prerrequisitos
 
-- Docker y Docker Compose
-- Node.js 22+ (para desarrollo local)
-- pnpm 9+
+- **Docker** y Docker Compose
+- **Node.js** 22+ (para desarrollo local)
+- **pnpm** 9+
 
 ### Con Docker (recomendado)
 
 ```bash
 # Clonar e iniciar todos los servicios
+git clone https://github.com/tu-usuario/shopping-cart.git
+cd shopping-cart
 docker compose up -d
-
-# Ver logs
-docker compose logs -f
 ```
 
 ### Desarrollo Local
@@ -41,73 +76,115 @@ docker compose logs -f
 pnpm install
 
 # Iniciar todas las apps en modo desarrollo
-turbo dev
+pnpm dev
 ```
 
-## Servicios
+---
+
+## 🌐 Servicios
 
 | Servicio | URL | Descripción |
 |----------|-----|-------------|
-| Web | http://localhost:5173 | Tienda para el consumidor |
-| API | http://localhost:3000 | Backend REST API |
-| Admin | http://localhost:8000 | Panel de administración (Laravel) |
-| PostgreSQL | localhost:5432 | Base de datos |
+| 🖥️ **Web** | `http://localhost:5173` | Tienda para el consumidor |
+| ⚡ **API** | `http://localhost:3000` | Backend REST API |
+| 🔧 **Admin** | `http://localhost:8000` | Panel de administración |
+| 🐘 **PostgreSQL** | `localhost:5432` | Base de datos |
 
-### Credenciales del Admin
+### 🔐 Credenciales del Admin
 
-- **Email:** `admin@shopcart.local`
-- **Contraseña:** `password`
+| Campo | Valor |
+|-------|-------|
+| Email | `admin@shopcart.local` |
+| Contraseña | `password` |
 
-## Estructura del Proyecto
+---
+
+## 🏗️ Stack Tecnológico
+
+| Capa | Tecnología | Notas |
+|------|-----------|-------|
+| **Frontend** | Vite 6 + React 19 + TypeScript 5.7 | Modo estricto, alias `@/` |
+| **Estado** | Zustand + TanStack Query | Cliente + servidor |
+| **Estilos** | Tailwind CSS v4 | Configuración CSS-first |
+| **API** | Fastify 5 + TypeScript | Validación integrada |
+| **Admin** | Laravel 11 + Blade | CRUD completo |
+| **ORM** | Drizzle + Eloquent | PostgreSQL compartida |
+| **Monorepo** | Turborepo v2 + pnpm | Tasks, no pipeline |
+
+---
+
+## 📁 Estructura del Proyecto
 
 ```
 /
 ├── apps/
 │   ├── web/              # Frontend React
 │   │   └── src/
-│   │       ├── app/        # Providers, rutas, layouts, estilos globales
+│   │       ├── app/        # Providers, rutas, layouts
 │   │       ├── features/   # cart/, products/, categories/, brands/
-│   │       ├── entities/   # Modelos de dominio, tipos de negocio
-│   │       ├── shared/     # UI reutilizable, hooks, utilidades
-│   │       ├── pages/      # Componentes a nivel de ruta
-│   │       └── lib/        # Cliente HTTP, almacenamiento, logging
+│   │       ├── entities/   # Modelos de dominio
+│   │       ├── shared/     # UI reutilizable, hooks
+│   │       ├── pages/      # Componentes de ruta
+│   │       └── lib/        # Cliente HTTP, utilidades
 │   ├── api/              # Backend Fastify
 │   │   └── src/
 │   │       ├── modules/    # auth/, products/, categories/, brands/, cart/, orders/
 │   │       ├── plugins/    # db, jwt, cors, swagger
 │   │       ├── services/   # Lógica de negocio
 │   │       └── lib/        # Utilidades
-│   └── admin/            # Panel de administración Laravel
+│   └── admin/            # Panel Laravel
 │       ├── app/
-│       │   ├── Http/Controllers/  # Controladores CRUD
-│       │   └── Models/            # Modelos Eloquent
-│       ├── resources/views/       # Plantillas Blade
-│       ├── database/migrations/   # Migraciones de base de datos
-│       └── routes/                # Rutas web
+│       │   ├── Http/Controllers/
+│       │   └── Models/
+│       ├── resources/views/
+│       └── routes/
 ├── packages/
-│   ├── shared-types/     # Tipos TypeScript compartidos
-│   └── validation/       # Esquemas Zod compartidos
-├── docker-compose.yml
-├── turbo.json
-└── pnpm-workspace.yaml
+│   ├── shared-types/     # Tipos compartidos
+│   └── validation/       # Esquemas Zod
+├── docs/
+│   ├── screenshots/      # Capturas de la app
+│   └── diagrams/         # Diagramas Mermaid
+└── docker-compose.yml
 ```
 
-## Endpoints de la API
+---
 
-```
-GET    /api/products          # Listar (filtros, paginación)
-GET    /api/products/:id      # Detalle
-GET    /api/categories        # Listar
-GET    /api/brands            # Listar
-GET    /api/carrito           # Carrito del usuario
-POST   /api/carrito           # Agregar item
-PATCH  /api/carrito/:id       # Actualizar cantidad
-DELETE /api/carrito/:id       # Eliminar item
-DELETE /api/carrito           # Vaciar carrito
-POST   /api/orders/checkout   # Carrito → pedido (transaccional)
-```
+## 🔌 API Endpoints
 
-## Esquema de la Base de Datos
+### Productos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/api/products` | Listar productos |
+| `GET` | `/api/products/:slug` | Detalle por slug |
+
+### Categorías y Marcas
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/api/categories` | Listar categorías |
+| `GET` | `/api/brands` | Listar marcas |
+
+### Carrito
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/api/carrito` | Ver carrito |
+| `POST` | `/api/carrito` | Agregar item |
+| `PATCH` | `/api/carrito/:id` | Actualizar cantidad |
+| `DELETE` | `/api/carrito/:id` | Eliminar item |
+| `DELETE` | `/api/carrito` | Vaciar carrito |
+
+### Pedidos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `POST` | `/api/orders/checkout` | Crear pedido |
+| `GET` | `/api/orders/:id` | Ver pedido |
+
+---
+
+## 🗄️ Esquema de Base de Datos
 
 ```
 brands          categories        products          orders           order_items
@@ -126,48 +203,20 @@ brands          categories        products          orders           order_items
                                   └── timestamps
 ```
 
-## Sistema de Diseño
+---
 
-- **Tipografía:** Space Grotesk (display) + DM Sans (cuerpo)
-- **Acento:** Ember `#e85d04` (CTAs, estados activos, anillos de enfoque)
-- **Paleta:** Ink `#111111`, Parchment `#fafaf8`, Paper `#ffffff`
-- **Movimiento:** Se respeta `prefers-reduced-motion`, transiciones con propósito
+## 🎨 Sistema de Diseño
 
-## Decisiones de Arquitectura
+| Elemento | Valor |
+|----------|-------|
+| **Tipografía** | Space Grotesk (display) + DM Sans (cuerpo) |
+| **Acento** | Ember `#E85D04` |
+| **Paleta** | Ink `#111111` · Parchment `#FAFAF8` · Paper `#FFFFFF` |
+| **Movimiento** | Respeta `prefers-reduced-motion` |
 
-- **Las rutas de la API** usan `zod.safeParse()` manual en lugar de `fastify-type-provider-zod` (conflictos de dependencias peer con Fastify 5 + Zod 3)
-- **El tsconfig de la API** usa resolución de módulos `Bundler` para soportar alias de rutas `@/`
-- **El Dockerfile del Admin** crea Laravel via `composer create-project` y luego superpone código personalizado
-- **PostgreSQL compartido** — Drizzle (API) y Eloquent (Admin) coexisten en la misma base de datos
-- **El store del carrito** usa selectores derivados (`useCartTotal`, `useCartCount`) en lugar de métodos getter para evitar re-renderizados
-- **Auth del Admin** — Middleware personalizado `EnsureUserIsAuthenticated` con login basado en sesiones
+---
 
-## Comandos
-
-```bash
-# Instalar
-pnpm install
-
-# Desarrollo (ejecuta todas las apps)
-turbo dev
-
-# Compilar todo
-turbo build
-
-# Compilar una app
-turbo build --filter=web
-turbo build --filter=api
-
-# Migraciones de base de datos (API)
-pnpm --filter api drizzle-kit generate
-pnpm --filter api drizzle-kit migrate
-
-# Lint / typecheck
-turbo lint
-turbo typecheck
-```
-
-## Docker
+## 🐳 Docker
 
 ```bash
 # Iniciar todos los servicios
@@ -176,39 +225,91 @@ docker compose up -d
 # Ver logs
 docker compose logs -f
 
-# Detener todos los servicios
+# Detener servicios
 docker compose down
 
-# Detener y eliminar volúmenes (inicio limpio)
+# Fresh start (eliminar volúmenes)
 docker compose down -v
 
-# Reconstruir después de cambios
-docker compose build --no-cache
-docker compose up -d
+# Reconstruir
+docker compose build --no-cache && docker compose up -d
 
 # Acceder a PostgreSQL
 docker compose exec db psql -U postgres -d shopping_cart
 ```
 
-## Variables de Entorno
+---
+
+## ⚙️ Variables de Entorno
 
 ### API (`apps/api`)
 
-| Variable | Valor por defecto | Descripción |
-|----------|-------------------|-------------|
+| Variable | Default | Descripción |
+|----------|---------|-------------|
 | `DATABASE_URL` | `postgresql://postgres:postgres@db:5432/shopping_cart` | Conexión PostgreSQL |
 | `PORT` | `3000` | Puerto del servidor |
 | `HOST` | `0.0.0.0` | Host del servidor |
-| `CORS_ORIGIN` | `http://localhost:5173` | Origen permitido por CORS |
+| `CORS_ORIGIN` | `http://localhost:5173` | Origen CORS |
 
 ### Admin (`apps/admin`)
 
-| Variable | Valor por defecto | Descripción |
-|----------|-------------------|-------------|
+| Variable | Default | Descripción |
+|----------|---------|-------------|
 | `APP_ENV` | `local` | Entorno |
 | `APP_DEBUG` | `true` | Modo depuración |
-| `DB_HOST` | `db` | Host de la base de datos |
-| `DB_PORT` | `5432` | Puerto de la base de datos |
-| `DB_DATABASE` | `shopping_cart` | Nombre de la base de datos |
-| `DB_USERNAME` | `postgres` | Usuario de la base de datos |
-| `DB_PASSWORD` | `postgres` | Contraseña de la base de datos |
+| `DB_HOST` | `db` | Host DB |
+| `DB_PORT` | `5432` | Puerto DB |
+| `DB_DATABASE` | `shopping_cart` | Nombre DB |
+| `DB_USERNAME` | `postgres` | Usuario DB |
+| `DB_PASSWORD` | `postgres` | Contraseña DB |
+
+---
+
+## 📋 Comandos
+
+```bash
+# Instalar dependencias
+pnpm install
+
+# Desarrollo
+pnpm dev
+
+# Compilar todo
+pnpm build
+
+# Compilar una app específica
+pnpm turbo build --filter=web
+pnpm turbo build --filter=api
+
+# Migraciones de BD
+pnpm --filter api drizzle-kit generate
+pnpm --filter api drizzle-kit migrate
+
+# Lint y typecheck
+pnpm lint
+pnpm typecheck
+```
+
+---
+
+## 🤝 Contribuir
+
+1. Fork el proyecto
+2. Crea una branch (`git checkout -b feature/nueva-funcionalidad`)
+3. Haz commit (`git commit -m 'Agregar nueva funcionalidad'`)
+4. Push a la branch (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+---
+
+## 📄 Licencia
+
+Este proyecto está bajo la licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+---
+
+<div align="center">
+
+Hecho con ❤️ usando **Vite**, **React**, **Fastify** y **Laravel**
+
+</div>

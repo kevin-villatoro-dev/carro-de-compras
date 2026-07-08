@@ -53,11 +53,11 @@
                         <td>
                             <div style="font-weight: 600;">{{ $product->name }}</div>
                             @if($product->compare_at_price && $product->compare_at_price > $product->price)
-                                <div style="font-size: 0.75rem; color: var(--slate); text-decoration: line-through;">${{ number_format($product->compare_at_price, 2) }}</div>
+                                <div style="font-size: 0.75rem; color: var(--slate); text-decoration: line-through;">@currency($product->compare_at_price)</div>
                             @endif
                         </td>
                         <td><code style="font-size: 0.8125rem; background: var(--parchment); padding: 0.125rem 0.375rem; border-radius: 4px;">{{ $product->sku }}</code></td>
-                        <td style="font-weight: 600;">${{ number_format($product->price, 2) }}</td>
+                        <td style="font-weight: 600;">@currency($product->price)</td>
                         <td>
                             <span class="badge {{ $product->stock < 10 ? ($product->stock == 0 ? 'badge-danger' : 'badge-warning') : 'badge-success' }}">
                                 {{ $product->stock }}

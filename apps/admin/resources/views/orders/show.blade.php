@@ -52,16 +52,16 @@
                         @foreach($order->items as $item)
                             <tr>
                                 <td style="font-weight: 500;">{{ $item->product?->name ?? 'Producto eliminado' }}</td>
-                                <td>${{ number_format($item->price, 2) }}</td>
+                                <td>@currency($item->price)</td>
                                 <td>{{ $item->quantity }}</td>
-                                <td style="text-align: right; font-weight: 600;">${{ number_format($item->price * $item->quantity, 2) }}</td>
+                                <td style="text-align: right; font-weight: 600;">@currency($item->price * $item->quantity)</td>
                             </tr>
                         @endforeach
                     </tbody>
                     <tfoot>
                         <tr>
                             <td colspan="3" style="font-weight: 600; border-top: 2px solid var(--border);">Total</td>
-                            <td style="text-align: right; font-weight: 700; font-size: 1.125rem; border-top: 2px solid var(--border);">${{ number_format($order->total, 2) }}</td>
+                            <td style="text-align: right; font-weight: 700; font-size: 1.125rem; border-top: 2px solid var(--border);">@currency($order->total)</td>
                         </tr>
                     </tfoot>
                 </table>

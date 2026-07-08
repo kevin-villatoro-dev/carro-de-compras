@@ -75,7 +75,7 @@
                                     <span class="badge-dot"></span>
                                     {{ ucfirst($order->status) }}
                                 </span>
-                                <div style="font-weight: 600; font-size: 0.875rem; margin-top: 0.25rem;">${{ number_format($order->total, 2) }}</div>
+                                <div style="font-weight: 600; font-size: 0.875rem; margin-top: 0.25rem;">@currency($order->total)</div>
                             </div>
                         </a>
                     @endforeach

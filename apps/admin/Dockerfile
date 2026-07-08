@@ -23,7 +23,7 @@ RUN composer create-project laravel/laravel temp-laravel --prefer-dist --no-inte
     && rm -rf temp-laravel
 
 # Remove default files we'll replace
-RUN rm -rf app/Http/Controllers/* app/Models/* resources/views/*
+RUN rm -rf app/Http/Controllers/* app/Models/* resources/views/* database/migrations/*
 
 # Copy our custom application files
 COPY apps/admin/app/ app/
