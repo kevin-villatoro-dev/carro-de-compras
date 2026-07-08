@@ -171,7 +171,7 @@ function CategoryList({ categories }: { categories: { id: string; name: string; 
 
 function TrustStrip() {
   const items = [
-    { icon: '→', label: 'Envío gratis en compras +$99' },
+    { icon: '→', label: 'Envío gratis en compras +Q99' },
     { icon: '↺', label: '30 días para devolver' },
     { icon: '◈', label: 'Pago 100% seguro' },
     { icon: '◉', label: 'Stock actualizado en tiempo real' },

@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useProduct } from '@/features/products/hooks/useProducts'
 import { useCartStore } from '@/features/cart/store/cartStore'
-import { calcDiscount } from '@/lib/api'
+import { calcDiscount, formatPrice } from '@/lib/api'
 import { ShoppingCart, ArrowLeft, Minus, Plus } from 'lucide-react'
 import { useState } from 'react'
 
@@ -112,15 +112,15 @@ export default function ProductDetail() {
           {/* Price */}
           <div className="mt-6 flex items-baseline gap-3">
             <span className="text-4xl font-bold price-tag" style={{ color: 'var(--color-ink)' }}>
-              ${product.price}
+              {formatPrice(product.price)}
             </span>
             {product.compareAtPrice && (
               <>
                 <span className="text-lg line-through" style={{ color: 'var(--color-slate)' }}>
-                  ${product.compareAtPrice}
+                  {formatPrice(product.compareAtPrice)}
                 </span>
                 <span className="text-sm font-semibold" style={{ color: 'var(--color-crimson)' }}>
-                  Ahorras ${(parseFloat(product.compareAtPrice) - parseFloat(product.price)).toFixed(2)}
+                  Ahorras {formatPrice(parseFloat(product.compareAtPrice) - parseFloat(product.price))}
                 </span>
               </>
             )}
@@ -190,7 +190,7 @@ export default function ProductDetail() {
                 style={{ background: 'var(--color-ember)', color: '#fff' }}
               >
                 <ShoppingCart className="h-4 w-4" />
-                Agregar — ${(parseFloat(product.price) * quantity).toFixed(2)}
+                Agregar — {formatPrice(parseFloat(product.price) * quantity)}
               </button>
             </div>
           )}

@@ -10,7 +10,7 @@ ShopCart es una plataforma de comercio electrónico construida como monorepo con
 
 | Capa | Tecnología | Puerto |
 |------|-----------|--------|
-| Frontend | Vite 7 + React 19 + TypeScript 5.9 + Tailwind CSS v4 | `localhost:5173` |
+| Frontend | Vite 6 + React 19 + TypeScript 5.7 + Tailwind CSS v4 | `localhost:5173` |
 | API | Fastify + Drizzle ORM + PostgreSQL | `localhost:3000` |
 | Admin | Laravel 11 + Blade + Eloquent | `localhost:8000` |
 | Base de datos | PostgreSQL 16 | `localhost:5432` |
@@ -19,7 +19,7 @@ ShopCart es una plataforma de comercio electrónico construida como monorepo con
 flowchart LR
     subgraph consumer["Consumidor (Frontend)"]
         browser["Navegador del Consumidor"]
-        vite["Vite 7 + React 19\nTailwind CSS v4"]
+        vite["Vite 6 + React 19\nTailwind CSS v4"]
         zustand["Zustand\n(Carrito Local)"]
         tanstack["TanStack Query\n(Cache Server)"]
     end

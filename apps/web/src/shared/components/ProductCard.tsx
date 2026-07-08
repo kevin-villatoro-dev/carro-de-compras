@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ShoppingCart } from 'lucide-react'
 import { useCartStore } from '@/features/cart/store/cartStore'
-import { calcDiscount } from '@/lib/api'
+import { calcDiscount, formatPrice } from '@/lib/api'
 import type { Product } from '@/lib/api'
 
 interface ProductCardProps {
@@ -90,11 +90,11 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         {/* Price */}
         <div className="mt-3 flex items-baseline gap-2">
           <span className="text-lg font-bold price-tag" style={{ color: 'var(--color-ink)' }}>
-            ${product.price}
+            {formatPrice(product.price)}
           </span>
           {product.compareAtPrice && (
             <span className="text-xs line-through" style={{ color: 'var(--color-slate)' }}>
-              ${product.compareAtPrice}
+              {formatPrice(product.compareAtPrice)}
             </span>
           )}
         </div>

@@ -27,7 +27,7 @@ const slides: Slide[] = [
   },
   {
     title: 'Envío Gratis',
-    subtitle: 'En compras superiores a $99. Recibe tu pedido en la puerta de tu casa.',
+    subtitle: 'En compras superiores a Q99. Recibe tu pedido en la puerta de tu casa.',
     cta: 'Comprar Ahora',
     gradient: 'from-purple-600 via-violet-700 to-fuchsia-800',
     emoji: '🚚',

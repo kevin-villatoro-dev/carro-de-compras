@@ -40,7 +40,7 @@
                     <tr>
                         <td><code style="font-size: 0.8125rem; background: var(--parchment); padding: 0.125rem 0.375rem; border-radius: 4px;">#{{ substr($order->id, 0, 8) }}</code></td>
                         <td>{{ $order->user_id }}</td>
-                        <td style="font-weight: 600;">${{ number_format($order->total, 2) }}</td>
+                        <td style="font-weight: 600;">@currency($order->total)</td>
                         <td>
                             <span class="badge badge-{{ $order->status_color }}">
                                 <span class="badge-dot"></span>

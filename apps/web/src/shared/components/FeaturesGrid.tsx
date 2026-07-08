@@ -2,7 +2,7 @@ import { useInView } from '@/shared/hooks/useAnimations'
 import { Truck, Shield, CreditCard, Headphones, RefreshCcw, Zap } from 'lucide-react'
 
 const features = [
-  { icon: Truck, title: 'Envío Gratis', desc: 'En compras +$99', color: 'text-blue-500' },
+  { icon: Truck, title: 'Envío Gratis', desc: 'En compras +Q99', color: 'text-blue-500' },
   { icon: Shield, title: 'Compra Segura', desc: 'Pago 100% seguro', color: 'text-emerald-500' },
   { icon: CreditCard, title: 'Múltiples Pagos', desc: 'Tarjeta, efectivo, transferencia', color: 'text-purple-500' },
   { icon: Headphones, title: 'Soporte 24/7', desc: 'Estamos para ayudarte', color: 'text-orange-500' },

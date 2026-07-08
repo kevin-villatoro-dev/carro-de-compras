@@ -16,7 +16,9 @@ return new class extends Migration
             $table->string('image', 500)->nullable();
             $table->uuid('parent_id')->nullable();
             $table->timestamps();
+        });
 
+        Schema::table('categories', function (Blueprint $table) {
             $table->foreign('parent_id')->references('id')->on('categories')->nullOnDelete();
         });
     }

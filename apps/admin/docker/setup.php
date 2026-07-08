@@ -33,6 +33,7 @@ $migrations = [
     '2024_01_01_000006_create_order_items_table',
 ];
 
+// Only insert migration records - actual table creation will be handled by Laravel
 $insert = $pdo->prepare("INSERT INTO migrations (migration, batch) VALUES (?, 1)");
 foreach ($migrations as $m) {
     if (!in_array($m, $recorded)) {
